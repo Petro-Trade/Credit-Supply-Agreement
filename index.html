@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Supply Agreement - Terms | Petro Trade Inc.</title>
+<style>
+  :root { --petro:#8b3d98; --trade:#7ab51d; --ink:#222; --line:#c9c9c9; --bg:#f4f4f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.45; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header { background:#fff; border-radius:10px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  header img { height:60px; width:auto; }
+  header .title { text-align:right; }
+  header h1 { font-size:20px; margin:0; font-weight:600; }
+  header .formno { font-size:13px; color:#666; }
+  fieldset { background:#fff; border:0; border-radius:10px; padding:18px 20px 8px; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  legend { float:left; width:100%; font-weight:700; font-size:15px; padding:0 0 10px; color:var(--petro); border-bottom:2px solid var(--trade); margin-bottom:14px; }
+  fieldset > *:not(legend) { clear:both; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; }
+  .full { grid-column:1/-1; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:4px; }
+  .req::after { content:" *"; color:#c0392b; }
+  .field { margin-bottom:14px; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], input[type=number] {
+    width:100%; padding:10px 11px; border:1px solid var(--line); border-radius:6px; font-size:15px; background:#fff; }
+  input:focus { outline:2px solid var(--petro); outline-offset:0; border-color:var(--petro); }
+  input.invalid { border-color:#c0392b; background:#fff6f5; }
+  .note { font-size:13px; font-style:italic; color:#444; background:#faf7fb; border-left:3px solid var(--petro); padding:10px 12px; margin:0 0 14px; border-radius:4px; }
+  .refs .row { display:grid; grid-template-columns:28px 1fr 1fr 1fr; gap:10px; align-items:end; margin-bottom:10px; }
+  .refs .row .n { font-weight:700; padding-bottom:10px; }
+  .refs .head { font-size:12px; font-weight:700; color:#555; text-transform:uppercase; letter-spacing:.04em; }
+  .refs .row label { display:none; }
+  .terms-box { max-height:300px; overflow:auto; border:1px solid var(--line); border-radius:6px; padding:12px 16px; font-size:13px; background:#fcfcfc; margin-bottom:12px; }
+  .terms-box h3 { font-size:13px; margin:12px 0 4px; color:var(--petro); }
+  .terms-box h3:first-child { margin-top:0; }
+  .terms-box ol { margin:0 0 0 0; padding-left:22px; }
+  .terms-box li { margin-bottom:5px; }
+  .terms-box ol ol { list-style:lower-alpha; margin-top:4px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; margin-bottom:14px; }
+  .check input { margin-top:4px; width:18px; height:18px; flex:none; }
+  .sig-wrap { border:1px dashed #888; border-radius:6px; background:#fff; touch-action:none; position:relative; }
+  canvas { display:block; width:100%; height:150px; touch-action:none; cursor:crosshair; }
+  .sig-hint { position:absolute; left:12px; top:8px; font-size:12px; color:#999; pointer-events:none; }
+  .linkbtn { background:none; border:0; color:var(--petro); font-size:13px; cursor:pointer; padding:6px 0; text-decoration:underline; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 30px; }
+  button.primary { background:var(--petro); color:#fff; border:0; padding:13px 26px; font-size:16px; font-weight:600; border-radius:8px; cursor:pointer; }
+  button.primary:disabled { opacity:.6; cursor:wait; }
+  button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); padding:13px 22px; font-size:15px; border-radius:8px; cursor:pointer; }
+  .error { color:#c0392b; font-size:14px; margin:0 0 12px; display:none; }
+  .vendor-note { font-size:13px; color:#a33; }
+  footer { text-align:center; font-size:12px; color:#777; padding-bottom:30px; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .modal-bg.show { display:flex; }
+  .modal { background:#fff; border-radius:12px; padding:26px; max-width:420px; width:100%; text-align:center; }
+  .modal h2 { margin:0 0 8px; color:var(--petro); }
+  .modal .tick { font-size:44px; color:var(--trade); line-height:1; }
+  @media (max-width:640px) {
+    .grid { grid-template-columns:1fr; }
+    header .title { text-align:left; }
+    .refs .head { display:none; }
+    .refs .row { grid-template-columns:1fr; }
+    .refs .row .n { padding:0; }
+    .refs .row label { display:block; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/jpeg;base64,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" alt="Petro Trade">
+    <div class="title">
+      <h1>Credit Supply Agreement &ndash; Terms</h1>
+      <div class="formno">Form #: MTKG-F-02</div>
+    </div>
+  </header>
+
+  <form id="f" novalidate autocomplete="on">
+
+    <fieldset>
+      <legend>Organization / Person Entering Agreement ("the Buyer")</legend>
+      <div class="grid">
+        <div class="field full"><label class="req" for="org">Name of Organization</label><input type="text" id="org" required></div>
+        <div class="field"><label class="req" for="pcName">Primary Contact Person</label><input type="text" id="pcName" required></div>
+        <div class="field"><label class="req" for="pcPhone">Phone number</label><input type="tel" id="pcPhone" required></div>
+        <div class="field full"><label class="req" for="pcEmail">Email Address</label><input type="email" id="pcEmail" required></div>
+        <div class="field"><label class="req" for="acName">Accounts Contact Person</label><input type="text" id="acName" required></div>
+        <div class="field"><label class="req" for="acPhone">Phone number</label><input type="tel" id="acPhone" required></div>
+        <div class="field full"><label class="req" for="acEmail">Email Address</label><input type="email" id="acEmail" required></div>
+      </div>
+      <p class="note">The Buyer hereby requests that <b>Petro Trade Incorporated</b> ("the Vendor") supply to the buyer goods and services as shall be agreed by the vendor and the buyer from time to time. Where the Vendor agrees to supply such goods and services then they shall be supplied on the terms and conditions contained in the schedule to this agreement. The buyer accepts such terms and conditions.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Credit Application Information</legend>
+      <div class="field"><label class="req" for="limit">Credit Limit Requested (US$)</label><div style="position:relative"><span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#555;font-size:15px">US$</span><input type="text" id="limit" inputmode="decimal" placeholder="10,000" style="padding-left:46px" required></div></div>
+      <label>Trade References</label>
+      <div class="refs">
+        <div class="row head"><span></span><span>Supplier Name</span><span>Phone Number</span><span>Email Address</span></div>
+        <div class="row"><span class="n">1.</span><div><label for="r1n">Supplier Name</label><input type="text" id="r1n"></div><div><label for="r1p">Phone Number</label><input type="tel" id="r1p"></div><div><label for="r1e">Email Address</label><input type="email" id="r1e"></div></div>
+        <div class="row"><span class="n">2.</span><div><label for="r2n">Supplier Name</label><input type="text" id="r2n"></div><div><label for="r2p">Phone Number</label><input type="tel" id="r2p"></div><div><label for="r2e">Email Address</label><input type="email" id="r2e"></div></div>
+        <div class="row"><span class="n">3.</span><div><label for="r3n">Supplier Name</label><input type="text" id="r3n"></div><div><label for="r3p">Phone Number</label><input type="tel" id="r3p"></div><div><label for="r3e">Email Address</label><input type="email" id="r3e"></div></div>
+      </div>
+      <p class="note">We authorize Petro Trade Inc. to make such credit inquires and checks from the above-named referees as it deems necessary.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Schedule &ndash; Supply and Acceptance</legend>
+      <div class="terms-box" id="terms"></div>
+      <div class="check"><input type="checkbox" id="agree"><label for="agree" style="font-weight:400;margin:0">I have read and accept the Terms and Conditions in the Schedule above, and authorize Petro Trade Inc. to make credit inquiries of the referees named.</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Signed by Buyer</legend>
+      <div class="grid">
+        <div class="field"><label class="req" for="signName">Name of signatory</label><input type="text" id="signName" required></div>
+        <div class="field"><label class="req" for="signDate">Date</label><input type="date" id="signDate" required></div>
+      </div>
+      <label class="req">Signature</label>
+      <div class="sig-wrap"><canvas id="sig"></canvas><span class="sig-hint" id="sigHint">Sign here with finger or mouse</span></div>
+      <button type="button" class="linkbtn" id="clearSig">Clear signature</button>
+      <p class="vendor-note">The "To be filled out by the Vendor" section (Sales Rep, Reviewed by, Credit Limit, Payment terms, Approved by, Date) and the Vendor signature are completed by Petro Trade Inc. and appear blank on the PDF.</p>
+    </fieldset>
+
+    <p class="error" id="err"></p>
+    <div class="actions">
+      <button type="submit" class="primary" id="submitBtn">Submit &amp; Download PDF</button>
+      <button type="reset" class="secondary" id="resetBtn">Reset</button>
+    </div>
+  </form>
+  <footer>&copy; Petro Trade Inc. &middot; Form MTKG-F-02</footer>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="tick">&#10003;</div>
+    <h2>Agreement ready</h2>
+    <p id="modalMsg">Your signed agreement PDF has been downloaded.</p>
+    <button class="primary" id="closeModal" type="button">Close</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== CONFIG ===== */
+// Optional: paste a Power Automate HTTP-trigger URL to email the summary + PDF on submit.
+// Leave empty to only download the PDF.
+const FLOW_URL = "";
+const LOGO = "data:image/jpeg;base64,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";
+
+/* ===== TERMS (from MTKG-F-02 schedule) ===== */
+const TERMS = [
+  { h: "Supply and Acceptance", items: [
+    "The Vendor shall have an absolute discretion as to whether to supply the Buyer with Goods or not and may cancel this agreement at any time in its absolute discretion, withhold any goods agreed to be supplied and/or require immediate payment of any goods so supplied.",
+    "Confirmation of an order following the giving of a quote or receipt of any goods will be deemed to be acceptance by the Buyer of these Terms and Conditions, notwithstanding anything that may be stated to the contrary on the Buyer's order." ]},
+  { h: "Price", items: [
+    "The price of any goods supplied shall be the price as determined from time to time by the Vendor. Prices are subject to change without notice.",
+    "If GST or other taxes are payable on goods supplied or on any amount payable the Buyer shall pay such tax at the appropriate rate." ]},
+  { h: "Terms of Payment", items: [
+    "The buyer is to make payment in full as indicated on page 1 of this credit agreement. Unless otherwise stipulated in supply contract.",
+    "Payment of all monies will be made without set-off or deduction of any kind unless otherwise agreed by vendor." ]},
+  { h: "Delivery", items: [
+    "The Vendor reserves the right to cancel delivery of the goods or such instalments thereof without prejudice to its rights to recover all sums owing to it in respect of deliveries already made.",
+    "No claim for any discrepancy in orders will be admitted unless it is made in writing to the Vendor within 48 hours of delivery. (Annex 1 Offloading Procedure)" ]},
+  { h: "Default", items: [
+    "If the Buyer is in breach of any of these Terms and Conditions or in breach of any other contract for supply with the Vendor, the Vendor shall be entitled to cancel this and any other contract for supply and seek damages accordingly",
+    { t: "Without prejudice to its other remedies the Vendor shall be entitled to cancel this and any other contract for supply with the Buyer in the following circumstances.", sub: [
+      "If the Buyer becomes insolvent or is adjudicated bankrupt;",
+      "If a receiver is appointed in respect of the assets of the Buyer; or",
+      "If the Buyer, no longer carries on business or threatens to cease carrying on business; or",
+      "If an arrangement with the Buyer's creditors is made or likely to be made or",
+      "If the ownership of effective control of the Buyer is transferred or the nature of the Buyer's business is materially altered and in that event all monies otherwise payable by the Buyer in respect of any goods supplied by the Vendor shall become immediately due and payable" ]},
+    "The Buyer shall pay all costs incurred by the Vendor, including costs on a solicitor- client basis and debt collectors' costs, incurred in the recovery or attempted recovery of outstanding money and the enforcement of these Terms and Conditions." ]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* Render terms on screen (numbering continues across sections) */
+(function renderTerms(){
+  let n = 1, html = "";
+  TERMS.forEach(sec => {
+    html += `<h3>${esc(sec.h)}</h3><ol start="${n}">`;
+    sec.items.forEach(it => {
+      if (typeof it === "string") html += `<li>${esc(it)}</li>`;
+      else html += `<li>${esc(it.t)}<ol>${it.sub.map(s => `<li>${esc(s)}</li>`).join("")}</ol></li>`;
+      n++;
+    });
+    html += "</ol>";
+  });
+  $("terms").innerHTML = html;
+})();
+
+/* Today's date by default */
+function today(){ const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+$("signDate").value = today();
+
+/* ===== Signature canvas ===== */
+const canvas = $("sig"), ctx = canvas.getContext("2d");
+let drawing = false, signed = false, last = null;
+function sizeCanvas(keep){
+  const r = canvas.getBoundingClientRect();
+  if (!r.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  // Only resize when width actually changes (mobile scroll fires resize on height change) and keep the drawing.
+  if (canvas.dataset.w && Math.abs(r.width - +canvas.dataset.w) < 2) return;
+  let snap = null;
+  if (signed && keep) snap = canvas.toDataURL();
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  canvas.dataset.w = r.width;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111";
+  if (snap){ const img = new Image(); img.onload = () => ctx.drawImage(img,0,0,r.width,r.height); img.src = snap; }
+}
+sizeCanvas(false);
+window.addEventListener("resize", () => sizeCanvas(true));
+function pos(e){ const r = canvas.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; }
+canvas.addEventListener("pointerdown", e => {
+  e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+  drawing = true; last = pos(e);
+  ctx.beginPath(); ctx.arc(last.x,last.y,1.1,0,Math.PI*2); ctx.fillStyle="#111"; ctx.fill();
+  signed = true; $("sigHint").style.display = "none";
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return; e.preventDefault();
+  const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last = p;
+});
+["pointerup","pointercancel"].forEach(t => canvas.addEventListener(t, () => { drawing = false; }));
+canvas.addEventListener("touchmove", e => e.preventDefault(), { passive:false });
+function clearSig(){
+  const r = canvas.getBoundingClientRect(); ctx.clearRect(0,0,r.width,r.height);
+  signed = false; $("sigHint").style.display = "";
+}
+$("clearSig").onclick = clearSig;
+$("resetBtn").addEventListener("click", () => setTimeout(() => { clearSig(); $("signDate").value = today(); $("err").style.display="none"; }, 0));
+
+/* ===== Validation ===== */
+const REQUIRED = ["org","pcName","pcPhone","pcEmail","acName","acPhone","acEmail","limit","signName","signDate"];
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function validate(){
+  let bad = [];
+  document.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+  REQUIRED.forEach(id => { const el = $(id); if (!el.value.trim()) { el.classList.add("invalid"); bad.push(el); } });
+  ["pcEmail","acEmail","r1e","r2e","r3e"].forEach(id => { const el=$(id); if (el.value.trim() && !emailOk(el.value.trim())) { el.classList.add("invalid"); bad.push(el); } });
+  // At least one trade reference
+  if (![1,2,3].some(i => $("r"+i+"n").value.trim())) { $("r1n").classList.add("invalid"); bad.push($("r1n")); }
+  let msg = "";
+  if (bad.length) msg = "Please complete the highlighted fields (at least one trade reference is required).";
+  else if (!$("agree").checked) msg = "Please tick the box to accept the Terms and Conditions.";
+  else if (!signed) msg = "Please sign in the signature box.";
+  const e = $("err"); e.textContent = msg; e.style.display = msg ? "block" : "none";
+  if (bad.length) bad[0].focus();
+  return !msg;
+}
+
+/* ===== PDF ===== */
+function buildPdf(d){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:"mm", format:"a4" });
+  const W = 210, M = 18, CW = W - 2*M;
+  const PET=[139,61,152], TRA=[122,181,29];
+  let y;
+
+  const header = () => {
+    doc.addImage(LOGO,"JPEG",M,9,26,26*146/278);
+    doc.setFont("helvetica","normal"); doc.setFontSize(15); doc.setTextColor(30);
+    doc.text("Credit Supply Agreement - Terms", W-M, 17, {align:"right"});
+    doc.setFontSize(9); doc.setTextColor(110);
+    doc.text("Form #: MTKG-F-02", W-M, 22, {align:"right"});
+    doc.setDrawColor(...TRA); doc.setLineWidth(0.6); doc.line(M,26,W-M,26);
+    doc.setTextColor(0);
+  };
+  const footer = () => {
+    const n = doc.getNumberOfPages();
+    for (let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(120);
+      doc.text(`Petro Trade Inc.  |  MTKG-F-02  |  Page ${i} of ${n}`, W/2, 290, {align:"center"}); }
+  };
+  const ensure = h => { if (y + h > 280) { doc.addPage(); header(); y = 34; } };
+  const lbl = (t,x,yy) => { doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(0); doc.text(t,x,yy); };
+  const val = (t,x,yy,maxW) => { doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(20);
+    doc.text(doc.splitTextToSize(t||"",maxW)[0] || "", x, yy); };
+  // label + value on an underlined line
+  const line = (label, value, x, yy, w) => {
+    lbl(label+":", x, yy);
+    const lw = doc.getTextWidth(label+":") + 2;
+    doc.setDrawColor(90); doc.setLineWidth(0.2); doc.line(x+lw, yy+1.2, x+w, yy+1.2);
+    val(value, x+lw+1, yy, w-lw-2);
+  };
+  const para = (t, size, style, indent=0, gap=1.2) => {
+    doc.setFont("helvetica", style||"normal"); doc.setFontSize(size||9.5); doc.setTextColor(30);
+    const lines = doc.splitTextToSize(t, CW-indent);
+    const lh = (size||9.5)*0.42;
+    lines.forEach(l => { ensure(lh+1); doc.text(l, M+indent, y); y += lh; });
+    y += gap;
+  };
+
+  /* ---------- Page 1 ---------- */
+  header(); y = 36;
+  doc.setFont("helvetica","bold"); doc.setFontSize(10);
+  doc.text("Organization/Person Entering Agreement (\"the Buyer\")", M, y);
+  doc.setLineWidth(0.3); doc.setDrawColor(0); doc.line(M, y+1, M+doc.getTextWidth("Organization/Person Entering Agreement (\"the Buyer\")"), y+1);
+  y += 9; line("Name of Organization", d.org, M, y, CW);
+  y += 8; line("Primary Contact Person", d.pcName, M, y, 95); line("Phone number", d.pcPhone, M+100, y, CW-100);
+  y += 8; line("Email Address", d.pcEmail, M, y, 110);
+  y += 10; line("Accounts Contact Person", d.acName, M, y, 95); line("Phone number", d.acPhone, M+100, y, CW-100);
+  y += 8; line("Email Address", d.acEmail, M, y, 110);
+  y += 8;
+  para("The Buyer hereby requests that Petro Trade Incorporated (\"the Vendor\") supply to the buyer goods and services as shall be agreed by the vendor and the buyer from time to time. Where the Vendor agrees to supply such goods and services then they shall be supplied on the terms and conditions contained in the schedule to this agreement. The buyer accepts such terms and conditions.", 9, "italic", 0, 4);
+
+  doc.setDrawColor(0); doc.setLineWidth(0.3);
+  doc.line(M, y, W-M, y); y += 8;
+  lbl("Credit Application Information", M, y); y += 8;
+  line("Credit Limit Requested (US$)", "US$ "+d.limit.replace(/^\s*(US\$|\$)\s*/i,""), M, y, 100); y += 9;
+  lbl("Trade References:", M, y); y += 8;
+  doc.setFont("helvetica","bold"); doc.setFontSize(9);
+  doc.text("Supplier Name", M+8, y); doc.text("Phone Number", M+75, y); doc.text("Email Address", M+122, y); y += 7;
+  d.refs.forEach((r,i) => {
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    doc.text((i+1)+".", M+2, y);
+    [[M+8,M+68,r.n],[M+75,M+115,r.p],[M+122,W-M,r.e]].forEach(([x1,x2,t]) => {
+      doc.setDrawColor(90); doc.setLineWidth(0.2); doc.line(x1,y+1.2,x2,y+1.2);
+      doc.setFontSize(9); doc.text(doc.splitTextToSize(t||"",x2-x1-1)[0]||"", x1+1, y);
+    });
+    y += 8;
+  });
+  y += 2;
+  para("We authorize Petro Trade Inc. to make such credit inquires and checks from the above-named referees as it deems necessary.", 9, "italic", 0, 5);
+
+  // signature (buyer)
+  lbl("Signed by Buyer:", M, y);
+  if (d.sig) { try { doc.addImage(d.sig,"PNG",M+30,y-1-56*d.sigAR,56,56*d.sigAR); } catch(e){} }
+  doc.setDrawColor(90); doc.setLineWidth(0.2); doc.line(M+30, y+1.5, M+90, y+1.5);
+  val(d.signName, M+31, y+6, 60);
+  lbl("Date:", M+100, y); doc.line(M+112, y+1.5, W-M, y+1.5); val(d.signDate, M+113, y, 60);
+  y += 14;
+
+  // vendor block
+  doc.setDrawColor(150); doc.setLineDashPattern([2,1.5],0); doc.line(M,y,W-M,y); doc.setLineDashPattern([],0);
+  y += 7; doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(200,30,30);
+  doc.text("To be filled out by the Vendor:", M, y); doc.setTextColor(0);
+  y += 9; line("Sales Rep","",M,y,85); line("Reviewed by","",M+92,y,CW-92);
+  y += 9; line("Credit Limit","",M,y,85); line("Payment terms","",M+92,y,CW-92);
+  y += 9; line("Approved by","",M,y,85); line("Date","",M+92,y,CW-92);
+
+  /* ---------- Page 2: Schedule ---------- */
+  doc.addPage(); header(); y = 34;
+  doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(0);
+  doc.text("Schedule", M, y); doc.line(M, y+1, M+doc.getTextWidth("Schedule"), y+1); y += 8;
+  let n = 1;
+  TERMS.forEach(sec => {
+    ensure(14); para(sec.h, 10, "bold", 0, 1);
+    sec.items.forEach(it => {
+      if (typeof it === "string") { para(n+".  "+it, 9, "normal", 0, 1.8); }
+      else {
+        para(n+".  "+it.t, 9, "normal", 0, 1);
+        it.sub.forEach((s,i) => para(String.fromCharCode(97+i)+")  "+s, 9, "normal", 8, 1));
+        y += 0.8;
+      }
+      n++;
+    });
+    y += 1.5;
+  });
+  ensure(40); y += 4;
+  // Buyer & vendor signature blocks
+  lbl("Signed by (Buyer):", M, y);
+  if (d.sig) { try { doc.addImage(d.sig,"PNG",M+38,y-1-56*d.sigAR,56,56*d.sigAR); } catch(e){} }
+  doc.setDrawColor(90); doc.setLineWidth(0.2); doc.line(M+38,y+1.5,M+100,y+1.5);
+  val(d.signName, M+39, y+6, 60);
+  lbl("Date:", M+108, y); doc.line(M+120,y+1.5,W-M,y+1.5); val(d.signDate, M+121, y, 50);
+  y += 18;
+  lbl("Signed by (Vendor):", M, y); doc.line(M+38,y+1.5,M+100,y+1.5);
+  lbl("Date:", M+108, y); doc.line(M+120,y+1.5,W-M,y+1.5);
+
+  footer();
+  return doc;
+}
+
+/* ===== Submit ===== */
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validate()) return;
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Generating PDF...";
+  try {
+    const d = {
+      org:$("org").value.trim(), pcName:$("pcName").value.trim(), pcPhone:$("pcPhone").value.trim(), pcEmail:$("pcEmail").value.trim(),
+      acName:$("acName").value.trim(), acPhone:$("acPhone").value.trim(), acEmail:$("acEmail").value.trim(),
+      limit:$("limit").value.trim(), signName:$("signName").value.trim(), signDate:$("signDate").value,
+      refs:[1,2,3].map(i => ({ n:$("r"+i+"n").value.trim(), p:$("r"+i+"p").value.trim(), e:$("r"+i+"e").value.trim() })),
+      sig: canvas.toDataURL("image/png"), sigAR: canvas.height/canvas.width
+    };
+    const doc = buildPdf(d);
+    const safe = d.org.replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"_") || "Buyer";
+    const fname = `MTKG-F-02_Credit_Agreement_${safe}_${d.signDate}.pdf`;
+    let msg = "Your signed agreement PDF has been downloaded.";
+    if (FLOW_URL) {
+      try {
+        const b64 = doc.output("datauristring").split(",")[1];
+        const { sig, ...fields } = d;
+        const res = await fetch(FLOW_URL, { method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ ...fields, refs: JSON.stringify(d.refs), fileName:fname, pdfBase64:b64 }) });
+        msg = res.ok ? "Your signed agreement has been sent to Petro Trade Inc. and the PDF has been downloaded."
+                     : "PDF downloaded, but we could not send it automatically. Please email it to sales@petrotrade.ws.";
+      } catch(_) { msg = "PDF downloaded, but we could not send it automatically. Please email it to sales@petrotrade.ws."; }
+    }
+    doc.save(fname);
+    $("modalMsg").textContent = msg;
+    $("modal").classList.add("show");
+  } catch(err) {
+    console.error(err);
+    $("err").textContent = "Sorry, something went wrong creating the PDF. Please try again."; $("err").style.display = "block";
+  } finally { btn.disabled = false; btn.innerHTML = "Submit &amp; Download PDF"; }
+});
+$("closeModal").onclick = () => $("modal").classList.remove("show");
+</script>
+</body>
+</html>
